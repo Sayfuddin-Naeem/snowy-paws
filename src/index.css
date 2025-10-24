@@ -7,12 +7,13 @@
 
 @theme{
   --color-gradient: linear-gradient(125.07deg, #632EE3,#9F62F2 100%);
+  --color-logo: #6F6762;
   
 
   /* --shadow-card: 0px 4px 16px 0px rgba(0,0,0,0.08); */
   /* font  */
-  --font-inter: "Inter", sans-serif;
-  --font-delius: "Delius", cursive;
+  --font-quick-stand: "Quicksand", sans-serif;
+  --font-open-sans: "Open Sans", sans-serif;
 
 }
 
@@ -25,7 +26,7 @@
   *,
   *::before,
   *::after{
-    font-family: var(--font-inter);
+    font-family: var(--font-open-sans);
     font-size: 1.6rem;
     line-height: 1.5;
     letter-spacing: 0.1rem;
