@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import { NavLink } from "react-router"; 
 // Icons 
@@ -15,6 +16,7 @@ function NavMenu() {
 
     return (
         <>
+            {/* // eslint-disable-next-line no-unused-vars, no-unused-vars */}
             {menuItems.map(({ Icon, text, path }, index) => {
                 return (
                     <li key={index}>

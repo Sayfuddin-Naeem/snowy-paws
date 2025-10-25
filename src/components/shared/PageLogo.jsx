@@ -7,7 +7,7 @@ function PageLogo({headingClass = ''}){
         <div className="flex gap-3 items-center">
             <Link to={'/'}>
               <figure>
-                <img src={logo} alt="Appify logo" className="w-10 lg:w-20 h-10 lg:h-20 cursor-pointer" />
+                <img src={logo} alt="Snowy Paws logo" className="w-10 lg:w-20 h-10 lg:h-20 cursor-pointer" />
               </figure>
             </Link>
             <Link to={'/'}>

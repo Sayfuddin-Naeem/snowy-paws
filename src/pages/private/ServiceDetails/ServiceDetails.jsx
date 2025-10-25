@@ -1,7 +1,12 @@
 import React from "react";
 
 function ServiceDetails() {
-  return <div>ServiceDetails</div>;
+  return (
+    <>
+      <title>Service Details - Snowy Paws</title>
+      <div>Service Details</div>
+    </>
+  )
 }
 
 export default ServiceDetails;

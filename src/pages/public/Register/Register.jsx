@@ -1,7 +1,12 @@
 import React from "react";
 
 function Register() {
-  return <div>Register</div>;
+  return (
+    <>
+      <title>Register - Snowy Paws</title>
+      <div>Register</div>
+    </>
+  )
 }
 
 export default Register;

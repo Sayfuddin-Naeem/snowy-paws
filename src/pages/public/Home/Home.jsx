@@ -1,9 +1,12 @@
-import React from 'react'
+import React from "react";
 
 function Home() {
   return (
-    <div>Home</div>
-  )
+    <>
+      <title>Home - Snowy Paws</title>
+      <div>Home</div>
+    </>
+  );
 }
 
 export default Home;

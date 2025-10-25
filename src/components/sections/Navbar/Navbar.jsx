@@ -23,7 +23,7 @@ function Navbar() {
                         <NavMenu />
                     </ul>
                 </div>
-                <PageLogo />
+                <PageLogo headingClass={'text-logo'} />
             </div>
 
             {/* Navbar Center - Desktop Menu */}

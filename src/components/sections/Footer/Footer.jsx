@@ -1,19 +1,20 @@
-import React from 'react'
+// Footer.jsx
+import React from 'react';
 import { FaCopyright } from 'react-icons/fa';
 import FooterContent from './FooterContent';
 
 function Footer() {
-  const year = new Date().getFullYear();
-  return (
-    <div className="bg-black px-12 lg:px-32 pt-12 lg:pt-32 pb-12 w-full">
-        <FooterContent></FooterContent>
-        <hr className="m-12 lg:mt-32 border-gray-800" />
-        <div className="text-dark-07 text-center flex items-center justify-center gap-4">
-            <FaCopyright />
-            {year} Appify — App Store. All rights reserved.
+    const year = new Date().getFullYear();
+    return (
+        <div className="bg-neutral text-neutral-content px-4 py-8 md:px-12 md:py-16 lg:px-29 lg:py-20 w-full">
+            <FooterContent />
+            <hr className="my-8 md:my-12 border-neutral-content opacity-25" /> 
+            <div className="text-center flex items-center justify-center gap-2 text-[1.4rem] md:text-[1.6rem]">
+                <FaCopyright />
+                {year} SnowyPaws - Care, Comfort, & Coziness. All rights reserved.
+            </div>
         </div>
-    </div>
-  )
+    );
 }
 
 export default Footer;
