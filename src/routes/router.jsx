@@ -1,42 +1,50 @@
 import { createBrowserRouter } from "react-router";
 
 import MainLayout from "../layouts/MainLayout";
+// security
 import PublicRoute from "./PublicRoute";
+import PrivateRoute from "./PrivateRoute";
+// Error page
 import PageNotFound from "../pages/Error/PageNotFound";
+// public page 
 import Home from "../pages/public/Home/Home";
 import Services from "../pages/public/Services/Services";
-import MyProfile from "../pages/private/MyProfile/MyProfile";
 import Login from "../pages/public/Login/Login";
 import Register from "../pages/public/Register/Register";
-import PrivateRoute from "./PrivateRoute";
+// Private page 
+import MyProfile from "../pages/private/MyProfile/MyProfile";
 import ServiceDetails from "../pages/private/ServiceDetails/ServiceDetails";
 
 const router = createBrowserRouter([
   {
-    Component: PublicRoute,
+    path: "/",
+    errorElement: <PageNotFound />,
     children: [
       {
-        Component: MainLayout,
-        errorElement: <PageNotFound />,
+        Component: PublicRoute,
         children: [
-          { path: "/", Component: Home },
-          { path: "/services", Component: Services },
-          { path: "/login", Component: Login },
-          { path: "/register", Component: Register },
+          {
+            Component: MainLayout,
+            children: [
+              { index: true, Component: Home },
+              { path: "/services", Component: Services },
+              { path: "/login", Component: Login },
+              { path: "/register", Component: Register },
+            ],
+          },
         ],
       },
-    ],
-  },
 
-  {
-    Component: PrivateRoute,
-    children: [
       {
-        Component: MainLayout,
-        errorElement: <PageNotFound />,
+        Component: PrivateRoute,
         children: [
-          { path: "/profile", Component: MyProfile },
-          { path: "/service:id", Component: ServiceDetails },
+          {
+            Component: MainLayout,
+            children: [
+              { path: "/profile", Component: MyProfile },
+              { path: "/service/:id", Component: ServiceDetails },
+            ],
+          },
         ],
       },
     ],

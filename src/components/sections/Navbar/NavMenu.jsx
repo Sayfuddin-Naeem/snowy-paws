@@ -1,43 +1,40 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router';
-import { MdInstallDesktop } from "react-icons/md";
+import React from "react";
+import { NavLink } from "react-router"; 
+// Icons 
 import { IoHomeOutline } from "react-icons/io5";
-import { FaAppStore } from "react-icons/fa";
+import { CgProfile } from "react-icons/cg";
+import { PiHandHeart } from "react-icons/pi";
 
 
-function NavMenu(){
-    const location = useLocation();
+function NavMenu() {
     const menuItems = [
-      {icon: IoHomeOutline, text: "Home", path: '/',},
-      {icon: FaAppStore, text: "Apps", path: '/apps',},
-      {icon: MdInstallDesktop, text: "Installation", path: '/installation',},
+        { Icon: IoHomeOutline, text: "Home", path: "/" },
+        { Icon: PiHandHeart, text: "Services", path: "/services" },
+        { Icon: CgProfile, text: "My Profile", path: "/profile" },
     ];
-    
-    return(
+
+    return (
         <>
-          {
-            menuItems.map(({ icon: Icon, text, path }, index) => {
-                const isActive = (location.pathname === path);
+            {menuItems.map(({ Icon, text, path }, index) => {
                 return (
-                  <li
-                    key={index}
-                    className={`flex items-center gap-2 text-[1.6rem] transition-all duration-200 hover:bg-purple-100 hover:rounded-2xl ${
-                      isActive ? "text-gradient active" : "text-dark-02"
-                    }`}
-                  >
-                    <Link to={path} className={`flex items-center gap-4 hover:bg-transparent`}>
-                      <Icon
-                        size={22}
-                        color={isActive ? "#9F62F2" : "rgba(0, 0, 0, 0.9)"}
-                      />
-                      {text}
-                    </Link>
-                  </li>
+                    <li key={index}>
+                        <NavLink
+                            to={path}
+                            className={({isActive}) => 
+                              `nav-link hover:bg-purple-100 hover:text-purple-500  ${isActive ? "text-purple-500 bg-purple-100 font-bold" : "text-base-content"}`
+                            } 
+                        >
+                            <Icon
+                                size={22}
+                                color={({isActive}) => isActive ? 'var(--pc)' : 'var(--bc)'}
+                            />
+                            {text}
+                        </NavLink>
+                    </li>
                 );
-              })
-            }
+            })}
         </>
     );
-};
+}
 
 export default NavMenu;

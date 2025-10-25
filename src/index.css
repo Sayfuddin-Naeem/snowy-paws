@@ -47,17 +47,8 @@
     text-fill-color:transparent;
   }
 
-  .active{
-    @apply relative w-max;
-  }
-
-  .active::after{
-    content: '';
-    position: absolute;
-    bottom: 0;
-    height: 0.126rem;
-    background: var(--color-gradient);
-    @apply w-full;
+  .nav-link{
+    @apply flex items-center gap-2 font-medium text-[1.6rem] md:text-[1.76rem] lg:text-[1.92rem] font-quick-stand rounded-full transition-colors duration-200 p-2 px-3;
   }
 
   .btn-gradient{
