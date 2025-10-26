@@ -51,6 +51,10 @@
     @apply flex items-center gap-2 font-medium text-[1.6rem] md:text-[1.76rem] lg:text-[1.92rem] font-quick-stand rounded-full transition-colors duration-200 p-2 px-3;
   }
 
+  .common-input{
+    @apply input input-lg w-full h-15 focus:border-purple-50 focus:outline-purple-200 pl-6;
+  }
+
   .btn-gradient{
     @apply text-white text-[1.4rem] lg:text-[1.6rem] font-semibold px-[1.2rem] py-[1rem] lg:px-[1.6rem] lg:py-[1.2rem] rounded-[0.4rem] flex justify-center items-center;
     background: var(--color-gradient);
