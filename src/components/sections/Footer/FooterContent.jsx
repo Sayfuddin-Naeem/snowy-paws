@@ -4,9 +4,9 @@ import PageLogo from '../../shared/PageLogo';
 
 function FooterContent() {
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-12 2xl:gap-20 text-center lg:text-left  max-w-19/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 2xl:gap-20 text-center lg:text-left  max-w-19/20">
             <div className="flex flex-col items-center lg:items-start gap-4 lg:col-span-2">
-                <PageLogo headingClass={'text-neutral-content'} />
+                <PageLogo headingClass={'text-neutral-content text-[2.2rem]'} />
                 <p className="text-neutral-content opacity-80 text-center lg:text-left mt-2 leading-relaxed">
                     SnowyPaws is your trusted companion for ensuring your furry friends stay warm, safe, and loved throughout the winter season. Discover the best local pet care, cozy accessories, and expert advice, all designed with their comfort in mind.
                 </p>
@@ -56,7 +56,7 @@ function SocialIcon() {
     ];
 
     return (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-3 mx-auto sm:mx-0">
             <h3 className="font-bold text-neutral-content text-[1.8rem] md:text-[2rem] mb-3">Stay Connected</h3>
             {socialItems.map((item, indx) => (
                 <li key={indx + 1} className="flex items-center gap-4">

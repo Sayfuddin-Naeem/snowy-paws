@@ -52,7 +52,11 @@
   }
 
   .common-input{
-    @apply input input-lg w-full h-15 focus:border-purple-50 focus:outline-purple-200 pl-6;
+    @apply input input-lg w-full h-15 focus:border-purple-50 focus:outline-purple-200 pl-6 text-[1.3rem];
+  }
+
+  .common-container{
+    @apply px-7 mb-32 py-32 relative top-30;
   }
 
   .btn-gradient{

@@ -10,7 +10,7 @@ function Navbar() {
     const isLoggedIn = false;
 
     return (
-        <div className="navbar bg-base-100 shadow-sm px-5 lg:px-30 py-10">
+        <div className="navbar bg-base-100 shadow-sm px-5 lg:px-30 py-10 fixed z-10 top-0">
             {/* Navbar Start - Logo and Mobile Menu */}
             <div className="navbar-start">
                 <div className="dropdown">
@@ -23,7 +23,7 @@ function Navbar() {
                         <NavMenu />
                     </ul>
                 </div>
-                <PageLogo headingClass={'text-logo'} />
+                <PageLogo headingClass={'text-logo text-[0.8rem]'} />
             </div>
 
             {/* Navbar Center - Desktop Menu */}

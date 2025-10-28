@@ -6,18 +6,18 @@ function Login() {
   return (
     <>
       <title>Login - Snowy Paws</title>
-      <div className="hero bg-base-200 min-h-screen px-7 sm:py-32">
+      <div className="hero bg-base-200 min-h-screen common-container">
           <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-2xl">
             <h1 className="text-5xl text-base-content text-center font-bold opacity-90">Login</h1>
             <form >
               <div className="card-body">
                 <fieldset className="fieldset flex flex-col gap-4">
                   <div className="flex flex-col gap-2">
-                    <label for="email" className="label">Email</label>
+                    <label htmlFor="email" className="label">Email</label>
                     <input type="email" className="common-input" id="email" name="email" placeholder="Enter Email" />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label for="password" className="label">Password</label>
+                    <label htmlFor="password" className="label">Password</label>
                     <input type="password" name="password" id="password" className="common-input" placeholder="Enter Password" />
                   </div>
                   <div>

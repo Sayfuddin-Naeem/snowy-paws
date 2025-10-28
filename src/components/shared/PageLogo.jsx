@@ -11,7 +11,7 @@ function PageLogo({headingClass = ''}){
               </figure>
             </Link>
             <Link to={'/'}>
-              <h1 className={`font-bold font-quick-stand text-logo text-[0.8rem] sm:text-[2.2rem] lg:text-[3.2rem] cursor-pointer ${headingClass}`}> Snowy Paws</h1>
+              <h1 className={`font-bold font-quick-stand text-logo sm:text-[2.2rem] lg:text-[3.2rem] cursor-pointer ${headingClass}`}> Snowy Paws</h1>
             </Link>
         </div>
     );
