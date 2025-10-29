@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import app from "../firebase/firebase.config";
 import {
   createUserWithEmailAndPassword,
@@ -36,9 +36,12 @@ function AuthProvider({ children }) {
     return signInWithPopup(auth, googleProvider);
   };
 
-  const updateUserProfile = (updatedData) => {
+  const updateUserProfile = (name, photoURL) => {
     setLoading(true);
-    return updateProfile(auth.currentUser, updatedData);
+    return updateProfile(auth.currentUser, {
+      displayName: name,
+      photoURL: photoURL,
+    });
   };
 
   const updateUserPassword = (newPassword) => {
@@ -80,5 +83,8 @@ function AuthProvider({ children }) {
 
   return <AuthContext value={authData}>{children}</AuthContext>;
 }
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const useAuth = () => useContext(AuthContext);
 
 export default AuthProvider;

@@ -1,46 +1,91 @@
-import React from "react";
-import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router";
+import React, { useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import SignInWithGoogleBtn from "../../../components/shared/SignInWithGoogleBtn";
+import FormContent from "../../../components/features/CustomForm/FormContent";
+import { useForm } from "../../../context/FormContext";
+import { useAuth } from "../../../context/AuthProvider";
+import Loader from "../../../components/shared/Loader";
 
 function Login() {
+  const inputFieldsData = [
+    {
+      name: "email",
+      label: "Email",
+      type: "email",
+      placeholder: "Enter Email",
+    },
+    {
+      name: "password",
+      label: "Password",
+      type: "password",
+      placeholder: "Enter Password",
+    },
+  ];
+
+  const { formData, validateAllFields, resetForm } = useForm();
+  const { signIn, setUser, user, loading, setLoading } = useAuth();
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/";
+
+  const handleLogin = (event) => {
+    event.preventDefault();
+    if (validateAllFields()) {
+      setLoading(true);
+      const { email, password } = formData;
+      signIn(email, password)
+        .then((userData) => {
+          setUser(userData.user);
+          console.log("User Logged in", user);
+          resetForm({});
+          event.target.reset();
+          navigate(from);
+        })
+        .catch((err) => {
+          console.log("Logged In error:", err);
+        });
+    }
+  };
+
+  useEffect(() => {
+    resetForm({ email: "", password: "" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       <title>Login - Snowy Paws</title>
-      <div className="hero bg-base-200 min-h-screen common-container">
-          <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-2xl">
-            <h1 className="text-5xl text-base-content text-center font-bold opacity-90">Login</h1>
-            <form >
-              <div className="card-body">
-                <fieldset className="fieldset flex flex-col gap-4">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="label">Email</label>
-                    <input type="email" className="common-input" id="email" name="email" placeholder="Enter Email" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="password" className="label">Password</label>
-                    <input type="password" name="password" id="password" className="common-input" placeholder="Enter Password" />
-                  </div>
-                  <div>
-                    <a className="link link-hover text-secondary-content opacity-50">Forgot password?</a>
-                  </div>
-                  <button className="btn btn-xl btn-neutral h-18 mt-4 font-semibold text-[2rem] shadow-lg shadow-neutral-300">Login</button>
-                </fieldset>
-              </div>
+      {loading ? (
+        <div className="common-container">
+          <Loader time={2} setLoading={setLoading} />
+        </div>
+      ) : (
+        <div className="hero bg-base-200 min-h-screen common-container">
+          <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
+            <h1 className="text-5xl text-base-content text-center font-bold opacity-90">
+              Login
+            </h1>
+            <form onSubmit={(e) => handleLogin(e)}>
+              <FormContent
+                inputFieldsData={inputFieldsData}
+                submitBtnName={"Login"}
+              />
               <div className="text-center text-[1.8rem]">
-                Don't have an account? <Link to={'/register'} className="text-[1.8rem] underline text-secondary-content opacity-40">Register</Link>
+                Don't have an account?{" "}
+                <Link
+                  to={"/register"}
+                  className="text-[1.8rem] underline text-secondary-content opacity-40"
+                >
+                  Register
+                </Link>
               </div>
             </form>
-            <div className="flex flex-col gap-2 justify-center items-center">
-              <p className="uppercase font-semibold text-[1.8rem]">or</p>
-              <button className="btn btn-xl border-base-300 h-15 mt-4 font-semibold text-[2rem] opacity-90">
-                <FcGoogle size={22} className="mr-2" />
-                Sign In With Google
-              </button>
-            </div>
+            <SignInWithGoogleBtn />
           </div>
-      </div>
+        </div>
+      )}
     </>
-  )
+  );
 }
 
 export default Login;

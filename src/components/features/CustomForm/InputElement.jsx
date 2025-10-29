@@ -5,7 +5,8 @@ import { useForm } from "../../../context/FormContext";
 function InputElement({ inputField }) {
   const [eyeOpen, setEyeOpen] = useState(true);
 
-  const { formData, errors, updateField } = useForm();
+  const { formData, errors, updateField, touched } = useForm();
+
   const { name, label, type, placeholder } = inputField;
   const isPassword = type === "password";
 
@@ -26,7 +27,8 @@ function InputElement({ inputField }) {
         onChange={(e) => updateField(name, e.target.value)}
       />
 
-      {errors[name] &&
+      {touched[name] &&
+        errors[name] &&
         errors[name].map((err, indx) => (
           <p
             key={indx + 1}
