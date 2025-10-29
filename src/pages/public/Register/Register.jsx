@@ -2,6 +2,7 @@ import React from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router";
 import FormContent from "../../../components/features/CustomForm/FormContent";
+import { useForm } from "../../../context/FormContext";
 
 function Register() {
   const inputFieldsData = [
@@ -31,6 +32,14 @@ function Register() {
     },
   ];
 
+  const { validateAllFields } = useForm();
+  const handleRegister = (event) => {
+    event.preventDefault();
+    if (validateAllFields()) {
+      console.log("validation completed");
+    }
+  };
+
   return (
     <>
       <title>Register - Snowy Paws</title>
@@ -39,7 +48,7 @@ function Register() {
           <h1 className="text-5xl text-base-content text-center font-bold opacity-90">
             Register
           </h1>
-          <form>
+          <form onSubmit={(e) => handleRegister(e)}>
             <FormContent
               inputFieldsData={inputFieldsData}
               submitBtnName={"Register"}

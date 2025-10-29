@@ -28,7 +28,7 @@ function NavMenu() {
                         >
                             <Icon
                                 size={22}
-                                color={({isActive}) => isActive ? 'var(--pc)' : 'var(--bc)'}
+                                color={({isActive}) => isActive ? '#220e32' : '#4a416d'}
                             />
                             {text}
                         </NavLink>

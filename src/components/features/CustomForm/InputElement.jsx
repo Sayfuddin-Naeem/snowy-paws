@@ -1,11 +1,15 @@
 import React, { useState } from "react";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { useForm } from "../../../context/FormContext";
 
-function InputElement({ inputData, value, error }) {
+function InputElement({ inputField }) {
   const [eyeOpen, setEyeOpen] = useState(true);
 
-  const { name, label, type, placeholder } = inputData;
+  const { formData, errors, updateField } = useForm();
+  const { name, label, type, placeholder } = inputField;
   const isPassword = type === "password";
+
+  //   console.log("formData: ", formData, "errors:", errors);
 
   return (
     <div className="flex flex-col gap-2 relative">
@@ -14,14 +18,24 @@ function InputElement({ inputData, value, error }) {
       </label>
       <input
         type={eyeOpen ? type : "text"}
-        className={`common-input ${isPassword && 'pr-12'}`}
+        className={`common-input ${isPassword && "pr-12"}`}
         id={name}
         name={name}
-        value={value[name]}
+        value={formData[name] || ""}
         placeholder={placeholder}
+        onChange={(e) => updateField(name, e.target.value)}
       />
 
-        <p className="text-error-content opacity-70 text-[1.4rem] ">{error[name]}</p>
+      {errors[name] &&
+        errors[name].map((err, indx) => (
+          <p
+            key={indx + 1}
+            className="text-error-content opacity-70 text-[1.2rem] "
+          >
+            {err}
+          </p>
+        ))}
+
       {isPassword && (
         <p
           className="absolute top-16 right-4 z-2 cursor-pointer"
