@@ -38,18 +38,14 @@ function Loader({
 /**
  * Renders the DaisyUI loading-spinner with theme-aware colors and sizes.
  * @param {object} props
- * @param {'xs'|'sm'|'md'|'lg'} [props.size='lg'] - DaisyUI size for the spinner.
+ * @param {'w-num'|'w-[value]'} [props.size='w-30'] - DaisyUI size for the spinner.
  * @param {string} [props.color='primary'] - DaisyUI color utility.
  * @param {string} [props.wrapperClassName=''] - Additional Tailwind classes for the wrapper div.
  */
-function LoaderContent({ size = 'lg', color = 'primary', wrapperClassName = '' }) {
+function LoaderContent({ size = 'w-30', color = 'primary', wrapperClassName = '' }) {
     return (
-        // flex justify-center items-center for centering the spinner within its container
-        // my-10 provides default vertical margin for standalone use
-        <div className={`flex justify-center items-center my-10 ${wrapperClassName}`}>
+        <div className={`common-container flex justify-center items-center my-10 ${wrapperClassName}`}>
             <span
-                // DaisyUI classes: `loading` (base), `loading-spinner` (style), `loading-${size}` (size)
-                // `text-${color}` applies the theme color (e.g., text-primary for pastel primary color)
                 className={`loading loading-spinner ${size} text-${color}`}
                 role="status"
                 aria-label="Loading content"

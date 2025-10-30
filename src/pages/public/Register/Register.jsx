@@ -36,7 +36,7 @@ function Register() {
 
   const navigate = useNavigate();
   const { formData, validateAllFields, resetForm } = useForm();
-  const { createUser, updateUserProfile, setUser, user, loading, setLoading } =
+  const { createUser, updateUserProfile, loading, setLoading, user, setUser } =
     useAuth();
 
   const handleRegister = (event) => {
@@ -46,11 +46,10 @@ function Register() {
       const { name, email, photoUrl, password } = formData;
       createUser(email, password)
         .then((userData) => {
-          console.log(userData);
-          setUser(userData.user);
+          // console.log(userData);
           updateUserProfile(name, photoUrl).then(() => {
-            console.log("Profile Updated");
-            console.log("User data", user);
+            setUser(userData.user)
+            console.log(user);
           });
           navigate("/");
         })

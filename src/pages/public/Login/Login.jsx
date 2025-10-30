@@ -56,9 +56,7 @@ function Login() {
     <>
       <title>Login - Snowy Paws</title>
       {loading ? (
-        <div className="common-container">
-          <Loader time={2} setLoading={setLoading} />
-        </div>
+        <Loader time={2} setLoading={setLoading} />
       ) : (
         <div className="hero bg-base-200 min-h-screen common-container">
           <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
