@@ -14,7 +14,7 @@ function MyProfile() {
   const [success, setSuccess] = useState(null);
 
   const { user, setLoading, loading, updateUserProfile } = useAuth();
-  const { formData, resetForm, validateAllFields } = useForm();
+  const { formData, resetForm, validateAllFields, isValid } = useForm();
   const { displayName, email, photoURL } = user;
 
   const inputFieldsData = [
@@ -39,13 +39,13 @@ function MyProfile() {
       setLoading(true);
       const { name, photoUrl } = formData;
       updateUserProfile(name, photoUrl)
-      .then(()=>{
-        console.log("Updated user");
-      })
-      .catch((err)=>{
-        setError(err);
-        console.log("error:", err);
-      });
+        .then(() => {
+          console.log("Updated user");
+        })
+        .catch((err) => {
+          setError(err);
+          console.log("error:", err);
+        });
     }
   };
 
@@ -66,14 +66,14 @@ function MyProfile() {
       <div className="card w-full max-w-2xl shadow bg-base-100 p-8 md:p-12">
         {/*Header & Avatar Section */}
         <div className="flex flex-col items-center mb-10">
-          <div className="avatar ring ring-primary ring-offset-base-100 ring-offset-8 mb-6">
-            <div className="w-40 rounded">
+          <div className="avatar ring ring-primary ring-offset-base-100 ring-offset-8 rounded-full mb-6">
+            <div className="w-60 rounded-full">
               <img src={photoURL || avatar} alt={`${displayName}'s Profile`} />
             </div>
           </div>
 
           {/* Welcome Message */}
-          <h1 className="text-[2rem] font-bold text-purple-500">
+          <h1 className="text-[2.2rem] sm:text-[3.2rem] font-bold text-purple-500">
             Welcome, {displayName ? displayName.split(" ")[0] : "Boss"}!
           </h1>
           <p className="text-base-content text-opacity-70 mt-1">
@@ -83,9 +83,9 @@ function MyProfile() {
 
         {/* User Information List */}
         {!isEditing ? (
-          <div className="space-y-4">
+          <div className="space-y-4 ">
             {/* Name Field */}
-            <div className="flex items-center gap-4 p-4 bg-base-200 rounded-lg shadow-inner">
+            <div className="flex items-center gap-4 p-4 bg-base-200 rounded-lg shadow-inner mb-8">
               <CgProfile size={24} className="text-rose-200" />
               <div>
                 <p className="text-xs font-semibold text-base-content text-opacity-50 uppercase tracking-wider">
@@ -128,15 +128,19 @@ function MyProfile() {
             <div className="flex justify-end gap-4 mt-8">
               <button
                 type="button"
-                className="btn btn-ghost text-[1.6rem] h-16"
+                className="btn  text-[1.6rem] h-16"
                 onClick={handleCancel}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="btn btn-primary text-[1.6rem] h-16"
-                disabled={loading}
+                className={`btn btn-xl text-[1.6rem] h-16 ${
+                  isValid
+                    ? "btn-primary"
+                    : "btn-disabled opacity-80  cursor-not-allowed bg-gray-300"
+                }`}
+                disabled={!isValid}
               >
                 {loading ? "Updating..." : "Save Changes"}
               </button>
