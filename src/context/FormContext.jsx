@@ -27,10 +27,12 @@ function FormProvider({ children }) {
     if (name === "name") valid = validateNameField(name, value, setErrors);
     else if (name === "email")
       valid = validateEmailField(name, value, setErrors);
-    else if (name === "photo-url")
+    else if (name === "photoUrl")
       valid = validateURLField(name, value, setErrors);
     else if (name === "password")
       valid = validatePasswordField(name, value, setErrors);
+
+    if(!valid)setIsValid(valid);
     return valid;
   };
 

@@ -9,11 +9,11 @@ function PrivateRoute() {
   return (
     <>
       {loading ? (
-        <Loader setLoading={setLoading} />
+        <Loader time={1.5} setLoading={setLoading} />
       ) : user ? (
         <Outlet></Outlet>
       ) : (
-        <Navigate to={"/login"} state={{ from: location }} />
+        <Navigate to={"/login"} state={{ from: location }} replace />
       )}
     </>
   );

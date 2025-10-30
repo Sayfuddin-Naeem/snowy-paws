@@ -6,12 +6,12 @@ import PublicRoute from "./PublicRoute";
 import PrivateRoute from "./PrivateRoute";
 // Error page
 import PageNotFound from "../pages/Error/PageNotFound";
-// public page 
+// public page
 import Home from "../pages/public/Home/Home";
 import Services from "../pages/public/Services/Services";
 import Login from "../pages/public/Login/Login";
 import Register from "../pages/public/Register/Register";
-// Private page 
+// Private page
 import MyProfile from "../pages/private/MyProfile/MyProfile";
 import ServiceDetails from "../pages/private/ServiceDetails/ServiceDetails";
 import Loader from "../components/shared/Loader";
@@ -20,17 +20,22 @@ const router = createBrowserRouter([
   {
     path: "/",
     errorElement: <PageNotFound />,
-    HydrateFallback: Loader,
-    
+    HydrateFallback: <Loader time={1.5} />,
+
     children: [
+      {
+        Component: MainLayout,
+        children: [
+          { index: true, Component: Home },
+          { path: "/services", Component: Services },
+        ],
+      },
       {
         Component: PublicRoute,
         children: [
           {
             Component: MainLayout,
             children: [
-              { index: true, Component: Home },
-              { path: "/services", Component: Services },
               { path: "/login", Component: Login },
               { path: "/register", Component: Register },
             ],

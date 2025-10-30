@@ -15,7 +15,7 @@ function FormContent({ inputFieldsData, submitBtnName }) {
         <button
           type="submit"
           disabled={!isValid}
-          className={`btn btn-xl h-18 mt-4 font-semibold text-[2rem] shadow-lg shadow-neutral-300 ${
+          className={`btn btn-xl h-18 mt-4 font-semibold text-[2rem] shadow-lg shadow-neutral-300 hover:shadow-xl transition-all duration-300 ${
             isValid
               ? "btn-neutral"
               : "btn-disabled opacity-80  cursor-not-allowed bg-gray-300"
