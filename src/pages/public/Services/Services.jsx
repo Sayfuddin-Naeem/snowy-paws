@@ -1,10 +1,22 @@
 import React from "react";
+import { usePetsData } from "../../../layouts/MainLayout";
+import PetServiceCards from "../../../components/sections/PetServices/PetServiceCards";
 
 function Services() {
+  const winterPetServices = usePetsData();
   return (
     <>
       <title>Services - Snowy Paws</title>
-      <div>Services</div>
+      <section className="common-container px-20 md:px-25 lg:px-32 py-16 md:py-20 lg:py-48">
+      <div className="mx-auto px-4">
+        <h2 className="text-[4.8rem] font-extrabold font-quick-stand text-center text-purple-300 mb-12">
+          Our All Winter Care Services
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 justify-items-center">
+          <PetServiceCards winterPetServices={winterPetServices} />
+        </div>
+      </div>
+    </section>
     </>
   );
 }
