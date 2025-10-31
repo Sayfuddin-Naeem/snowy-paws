@@ -4,9 +4,10 @@ import HeroSlider from "../../../components/sections/HeroSlider/HeroSlider";
 import { useLoaderData } from "react-router";
 import PetServices from "../../../components/sections/PetServices/PetServices";
 import WinterTipsSection from "../../../components/sections/WinterTipsSection/WinterTipsSection";
+import MeetTheVetsSection from "../../../components/sections/MeetTheVetsSection/MeetTheVetsSection";
 
 function Home() {
-  const { sliderData, winterTipsData } = useLoaderData();
+  const { sliderData, winterTipsData, expertVetsData } = useLoaderData();
   return (
     <>
       <title>Home - Snowy Paws</title>
@@ -14,6 +15,7 @@ function Home() {
         <HeroSlider sliderData={sliderData} />
         <PetServices />
         <WinterTipsSection winterTipsData={winterTipsData} />
+        <MeetTheVetsSection expertVetsData={expertVetsData} />
       </div>
     </>
   );

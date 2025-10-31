@@ -7,7 +7,7 @@ function PetServices() {
     // console.log(winterPetServices);
   return (
     <section className="py-16">
-      <div className="mx-auto px-4">
+      <div className="mx-auto px-[1.6rem]">
         <h2 className="text-[4.8rem] font-extrabold font-quick-stand text-center text-purple-300 mb-12">
           Popular Winter Care Services
         </h2>
