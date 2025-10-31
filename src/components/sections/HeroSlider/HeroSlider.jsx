@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { use, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay, EffectFade } from "swiper/modules";
 
@@ -11,6 +11,7 @@ import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../shared/Loader";
 
 function HeroSlider({ sliderData }) {
+  const sliderInfo = use(sliderData);
   const { setLoading, loading } = useAuth();
 
   useEffect(() => {
@@ -37,7 +38,7 @@ function HeroSlider({ sliderData }) {
             loop={true}
             className="mySwiper w-full h-full"
           >
-            {sliderData.map((slide, index) => (
+            {sliderInfo.map((slide, index) => (
               <SwiperSlide key={index} className="relative w-full h-full">
                 <div
                   className="absolute inset-0 bg-cover bg-center"

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "icon": "❄️",
+    "title": "Keep Paws Protected",
+    "description": "Salt, ice, and cold can harm paws. Use booties or paw balm for protection.",
+    "bgColor": "bg-accent"
+  },
+  {
+    "id": 2,
+    "icon": "🍲",
+    "title": "Ensure Proper Nutrition",
+    "description": "Some pets need extra calories to maintain body heat in colder weather. Consult your vet.",
+    "bgColor": "bg-primary"
+  },
+  {
+    "id": 3,
+    "icon": "👕",
+    "title": "Warm Winter Attire",
+    "description": "Small, short-haired, or older pets benefit greatly from sweaters or coats outdoors.",
+    "bgColor": "bg-secondary"
+  },
+  {
+    "id": 4,
+    "icon": "💧",
+    "title": "Hydration is Key",
+    "description": "Pets can get dehydrated in winter. Ensure fresh, unfrozen water is always available.",
+    "bgColor": "bg-warning"
+  },
+  {
+    "id": 5,
+    "icon": "🏠",
+    "title": "Safe Indoor Spaces",
+    "description": "Provide a warm, dry, draft-free place indoors for your pets to rest.",
+    "bgColor": "bg-info"
+  },
+  {
+    "id": 6,
+    "icon": "🚶",
+    "title": "Limit Outdoor Time",
+    "description": "Reduce prolonged exposure to extreme cold, especially for sensitive breeds.",
+    "bgColor": "bg-success"
+  }
+]

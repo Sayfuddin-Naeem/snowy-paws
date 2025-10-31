@@ -31,7 +31,13 @@ const router = createBrowserRouter([
           {
             index: true,
             Component: Home,
-            loader: () => getDataFromAPI("slider.json"),
+            loader: () => {
+              const sliderData = getDataFromAPI("slider.json");
+              const winterTipsData = getDataFromAPI("winterTips.json");
+              const expertVetsData = getDataFromAPI("expertVets.json");
+
+              return { sliderData, winterTipsData, expertVetsData };
+            },
           },
           { path: "/services", Component: Services },
         ],
