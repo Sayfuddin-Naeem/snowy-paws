@@ -1,23 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
 import Loader from "../../../components/shared/Loader";
+import HeroSlider from "../../../components/sections/HeroSlider/HeroSlider";
+import { useLoaderData } from "react-router";
 
 function Home() {
-  const [loading, setLoading] = useState(true);
+  const sliderData = useLoaderData();
   return (
     <>
       <title>Home - Snowy Paws</title>
-      <div className="">
-        {
-          loading ? 
-            <Loader
-              time={2}
-              setLoading={setLoading}
-              loaderSize={'w-30'}
-
-            />
-            :
-            "Home"
-        }
+      <div className="common-container px-20 lg:px-32">
+        <HeroSlider sliderData={sliderData} />
       </div>
     </>
   );

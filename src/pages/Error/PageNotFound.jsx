@@ -6,30 +6,30 @@ function PageNotFound() {
   return (
     <>
       <title>404 Page Not Found - Snowy Paws</title>
-      <div className="px-20 py-15 w-full h-screen flex flex-col justify-center items-center gap-10 bg-bg-body text-center">
-        <figure>
+      <div className="min-h-screen flex flex-col justify-center items-center gap-6 px-4 py-12 text-center bg-base-200 text-base-content">
+        <figure className="max-w-xl w-full"> 
           <img
             src={errorImg}
-            alt="error image"
-            className="w-4/5 lg:w-4/7 mx-auto"
+            alt="Error 404 - Page Not Found"
+            className="w-full h-auto mx-auto"
           />
         </figure>
-        <h2 className="text-dark-04 text-[3.6rem] lg:text-[4.8rem] font-semibold">
+        <h2 className="text-[2.25rem] md:text-[4rem] font-extrabold text-primary">
           Oops, page not found!
         </h2>
-        <p className="text-[2rem] text-dark-05">
-          Sorry, the page you looking for might be removed, renamed, or is
+        <p className="text-lg md:text-xl text-base-content opacity-70 max-w-2xl mx-auto">
+          Sorry, the page you're looking for might have been removed, renamed, or is
           temporarily unavailable.
         </p>
-        <div className="flex gap-6 mt-4">
+        <div className="flex flex-col md:flex-row gap-4 mt-6"> 
           <Link to={"/"}>
-            <button className="btn-gradient cursor-pointer">
+            <button className="btn btn-primary btn-xl px-8"> 
               Back to Home
             </button>
           </Link>
-          <Link to={"/apps"}>
-            <button className="btn-gradient cursor-pointer">
-              Browser Apps
+          <Link to={"/services"}>
+            <button className="btn btn-secondary btn-xl px-8">
+              Explore Services
             </button>
           </Link>
         </div>

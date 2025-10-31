@@ -44,7 +44,22 @@
     @apply px-7 mb-32 py-32 relative top-30;
   }
 
-  .common-btn{
+  .common-btn {
     @apply btn btn-xl h-18 w-full text-[2rem] font-semibold shadow-lg hover:shadow-xl transition-all duration-300;
   }
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: peachpuff !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: pink !important;
+  width: 1rem !important;
+  height: 1rem !important;
+}
+
+.swiper {
+  height: 35rem;
 }

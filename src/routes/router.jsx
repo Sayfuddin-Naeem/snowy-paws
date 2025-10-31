@@ -21,14 +21,18 @@ const router = createBrowserRouter([
   {
     path: "/",
     errorElement: <PageNotFound />,
-    HydrateFallback: <Loader time={1.5} />,
-    loader: getDataFromAPI,
+    HydrateFallback: Loader,
+    loader: () => getDataFromAPI("pets.json"),
 
     children: [
       {
         Component: MainLayout,
         children: [
-          { index: true, Component: Home },
+          {
+            index: true,
+            Component: Home,
+            loader: () => getDataFromAPI("slider.json"),
+          },
           { path: "/services", Component: Services },
         ],
       },

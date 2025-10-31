@@ -1,0 +1,44 @@
+[
+  {
+    "image": "https://i.postimg.cc/sxPpK09L/cat1.jpg",
+    "title": "Cozy Winter Adventures Await!",
+    "description": "Find the perfect warm outfit for your furry friend with our custom coat fitting service.",
+    "buttonText": "Shop Winter Collection",
+    "buttonLink": "/service/1"
+  },
+  {
+    "image": "https://i.postimg.cc/JnM7Z6nK/dog2.jpg",
+    "title": "Pamper Your Pet This Winter",
+    "description": "Treat your pet to a moisturizing paw treatment and winter-safe grooming experience.",
+    "buttonText": "Book Grooming",
+    "buttonLink": "/service/2"
+  },
+  {
+    "image": "https://i.postimg.cc/t4cVdjGj/cat3.webp",
+    "title": "Keep Warm, Sleep Happy",
+    "description": "Set up a heated bed for your cat or dog to stay cozy through the chilly nights.",
+    "buttonText": "Explore Comfort Options",
+    "buttonLink": "/service/3"
+  },
+  {
+    "image": "https://i.postimg.cc/ry90nW2S/dog1.jpg",
+    "title": "Healthy Pets, Happy Winters",
+    "description": "Give your pets a personalized diet plan to boost their energy and immunity this season.",
+    "buttonText": "Get Nutrition Advice",
+    "buttonLink": "/service/4"
+  },
+  {
+    "image": "https://i.postimg.cc/3NhGyF5g/cat2.jpg",
+    "title": "Train for Snow Adventures",
+    "description": "Enroll in snow walk safety training and enjoy winter walks with your pets worry-free.",
+    "buttonText": "Join Training",
+    "buttonLink": "/service/5"
+  },
+  {
+    "image": "https://i.postimg.cc/pr12NPZ9/dog3.jpg",
+    "title": "Be Ready for Any Winter Emergency",
+    "description": "Get an essential winter care kit delivered, including thermal blankets and paw balm.",
+    "buttonText": "Order Emergency Kit",
+    "buttonLink": "/service/6"
+  }
+]
