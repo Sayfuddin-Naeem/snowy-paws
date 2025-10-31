@@ -20,13 +20,13 @@ import getDataFromAPI from "../services/getDataFromAPI";
 const router = createBrowserRouter([
   {
     path: "/",
+    Component: MainLayout,
     errorElement: <PageNotFound />,
     HydrateFallback: Loader,
     loader: () => getDataFromAPI("pets.json"),
 
     children: [
       {
-        Component: MainLayout,
         children: [
           {
             index: true,
@@ -40,7 +40,6 @@ const router = createBrowserRouter([
         Component: PublicRoute,
         children: [
           {
-            Component: MainLayout,
             children: [
               { path: "/login", Component: Login },
               { path: "/register", Component: Register },
@@ -53,7 +52,6 @@ const router = createBrowserRouter([
         Component: PrivateRoute,
         children: [
           {
-            Component: MainLayout,
             children: [
               { path: "/profile", Component: MyProfile },
               { path: "/service/:id", Component: ServiceDetails },
