@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import app from "../firebase/firebase.config";
 import {
+  checkActionCode,
+  confirmPasswordReset,
   createUserWithEmailAndPassword,
   getAuth,
   GoogleAuthProvider,
@@ -50,10 +52,18 @@ function AuthProvider({ children }) {
 
   const passwordResetEmail = (email) => {
     return sendPasswordResetEmail(auth, email, {
-      url: "http://localhost:5173/login", 
+      url: window.location.href,
       handleCodeInApp: true,
     });
   };
+
+  const checkResetLinkActionCode = (actionCode)=> {
+    return checkActionCode(auth, actionCode);
+  }
+
+  const confirmUserPasswordReset = (actionCode, newPassword) => {
+    return confirmPasswordReset(auth, actionCode, newPassword);
+  }
 
   const logOut = () => {
     return signOut(auth);
@@ -74,11 +84,13 @@ function AuthProvider({ children }) {
     setLoading,
     createUser,
     signIn,
+    logOut,
     signInWithGoogle,
     updateUserProfile,
     updateUserPassword,
     passwordResetEmail,
-    logOut,
+    checkResetLinkActionCode,
+    confirmUserPasswordReset,
   };
 
   return <AuthContext value={authData}>{children}</AuthContext>;

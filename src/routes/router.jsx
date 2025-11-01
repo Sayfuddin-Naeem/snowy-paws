@@ -16,6 +16,7 @@ import MyProfile from "../pages/private/MyProfile/MyProfile";
 import ServiceDetails from "../pages/private/ServiceDetails/ServiceDetails";
 import Loader from "../components/shared/Loader";
 import getDataFromAPI from "../services/getDataFromAPI";
+import ResetPassword from "../pages/private/ResetPassword/ResetPassword";
 
 const router = createBrowserRouter([
   {
@@ -49,6 +50,7 @@ const router = createBrowserRouter([
             children: [
               { path: "/login", Component: Login },
               { path: "/register", Component: Register },
+              { path: "/reset-password", Component: ResetPassword },
             ],
           },
         ],

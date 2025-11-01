@@ -73,7 +73,7 @@ function Register() {
       ) : (
         <div className="hero bg-base-200 lg:min-h-screen common-container">
           <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
-            <h1 className="text-5xl text-base-content text-center font-bold opacity-90">
+            <h1 className="text-5xl text-base-content text-center font-bold opacity-70">
               Register
             </h1>
             <form onSubmit={(e) => handleRegister(e)}>

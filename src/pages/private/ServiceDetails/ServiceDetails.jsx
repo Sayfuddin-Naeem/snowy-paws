@@ -64,7 +64,7 @@ const ServiceDetails = () => {
       ) : !service ? (
         <ServiceNotFound />
       ) : (
-        <div className="common-container bg-base-300 text-base-content py-20 md:py-25 lg:py-60 mb-0 mx-auto  md:px-32 flex flex-col items-center space-y-8">
+        <div className="common-container bg-base-300 text-base-content py-20 md:py-25 lg:pt-35 lg:pb-50 mb-0 mx-auto  md:px-32 flex flex-col items-center space-y-8">
           {/* Main Service Details Card */}
           <div className="card w-full max-w-400 bg-base-100 shadow-xl rounded-2xl overflow-hidden">
             <div className="card-body bg-base-200 p-0 lg:flex-row lg:items-center">

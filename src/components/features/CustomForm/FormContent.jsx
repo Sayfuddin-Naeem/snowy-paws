@@ -2,7 +2,11 @@ import React from "react";
 import InputElement from "./InputElement";
 import { useForm } from "../../../context/FormContext";
 
-function FormContent({ inputFieldsData, submitBtnName }) {
+function FormContent({
+  inputFieldsData,
+  submitBtnName,
+  extraThings = <p></p>,
+}) {
   const { isValid } = useForm();
 
   return (
@@ -11,6 +15,8 @@ function FormContent({ inputFieldsData, submitBtnName }) {
         {inputFieldsData.map((inputField, indx) => (
           <InputElement key={indx + 1} inputField={inputField} />
         ))}
+
+        {extraThings}
 
         <button
           type="submit"

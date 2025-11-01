@@ -60,13 +60,21 @@ function Login() {
       ) : (
         <div className="hero bg-base-200 min-h-screen common-container">
           <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
-            <h1 className="text-5xl text-base-content text-center font-bold opacity-90">
+            <h1 className="text-5xl text-base-content text-center font-bold opacity-70">
               Login
             </h1>
             <form onSubmit={(e) => handleLogin(e)}>
               <FormContent
                 inputFieldsData={inputFieldsData}
                 submitBtnName={"Login"}
+                extraThings={
+                  <Link
+                    to={"/reset-password"}
+                    className="text-[1.4rem] ml-8 underline text-secondary-content opacity-40"
+                  >
+                    Forgot Password?
+                  </Link>
+                }
               />
               <div className="text-center text-[1.8rem]">
                 Don't have an account?{" "}
