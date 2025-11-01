@@ -47,7 +47,7 @@ function ServiceCard({ service }) {
         </div>
 
         <div className="card-actions justify-center">
-          <Link to={`/services/${serviceId}`} className="w-full">
+          <Link to={`/service/${serviceId}`} className="w-full">
             <button className="btn btn-primary btn-xl w-full text-[2rem] font-semibold font-quick-stand transition-colors duration-300 hover:btn-secondary h-18">
               View Details
             </button>

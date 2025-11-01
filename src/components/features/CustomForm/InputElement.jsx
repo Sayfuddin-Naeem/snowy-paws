@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 import { useForm } from "../../../context/FormContext";
 
-function InputElement({ inputField }) {
+function InputElement({ inputField, isDisable = false }) {
   const [eyeOpen, setEyeOpen] = useState(true);
 
   const { formData, errors, updateField, touched } = useForm();
@@ -24,6 +24,7 @@ function InputElement({ inputField }) {
         name={name}
         value={formData[name] || ""}
         placeholder={placeholder}
+        disabled={isDisable}
         onChange={(e) => updateField(name, e.target.value)}
       />
 

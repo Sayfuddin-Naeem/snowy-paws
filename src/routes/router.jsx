@@ -60,7 +60,7 @@ const router = createBrowserRouter([
           {
             children: [
               { path: "/profile", Component: MyProfile },
-              { path: "/service/:id", Component: ServiceDetails },
+              { path: "/service/:serviceId", Component: ServiceDetails },
             ],
           },
         ],
