@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import SignInWithGoogleBtn from "../../../components/shared/SignInWithGoogleBtn";
 import FormContent from "../../../components/features/CustomForm/FormContent";
@@ -7,6 +7,7 @@ import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../../components/shared/Loader";
 
 function Login() {
+  const [loading, setLoading] = useState(true);
   const inputFieldsData = [
     {
       name: "email",
@@ -23,7 +24,7 @@ function Login() {
   ];
 
   const { formData, validateAllFields, resetForm } = useForm();
-  const { signIn, setUser, user, loading, setLoading } = useAuth();
+  const { signIn, setUser, user } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -32,7 +33,6 @@ function Login() {
   const handleLogin = (event) => {
     event.preventDefault();
     if (validateAllFields()) {
-      setLoading(true);
       const { email, password } = formData;
       signIn(email, password)
         .then((userData) => {
@@ -56,7 +56,7 @@ function Login() {
     <>
       <title>Login - Snowy Paws</title>
       {loading ? (
-        <Loader time={2} setLoading={setLoading} />
+        <Loader time={0.4} setLoading={setLoading} />
       ) : (
         <div className="hero bg-base-200 min-h-screen common-container">
           <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">

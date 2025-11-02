@@ -5,7 +5,7 @@ import { useForm } from "../../../context/FormContext";
 function ResetPasswordForm({ handleFormSubmit, inputField, submitBtnText }) {
   const { isValid } = useForm();
   return (
-    <form onSubmit={handleFormSubmit} className="space-y-4">
+    <form onSubmit={(e) => handleFormSubmit(e)} className="space-y-4">
       <InputElement key={1} inputField={inputField} />
       <button
         type="submit"

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import FormContent from "../../../components/features/CustomForm/FormContent";
 import { useForm } from "../../../context/FormContext";
@@ -7,6 +7,7 @@ import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../../components/shared/Loader";
 
 function Register() {
+  const [loading, setLoading] = useState(true);
   const inputFieldsData = [
     {
       name: "name",
@@ -36,13 +37,12 @@ function Register() {
 
   const navigate = useNavigate();
   const { formData, validateAllFields, resetForm } = useForm();
-  const { createUser, updateUserProfile, loading, setLoading, user, setUser } =
+  const { createUser, updateUserProfile, user, setUser } =
     useAuth();
 
   const handleRegister = (event) => {
     event.preventDefault();
     if (validateAllFields()) {
-      setLoading(true);
       const { name, email, photoUrl, password } = formData;
       createUser(email, password)
         .then((userData) => {
@@ -69,7 +69,7 @@ function Register() {
     <>
       <title>Register - Snowy Paws</title>
       {loading ? (
-        <Loader time={2} setLoading={setLoading} />
+        <Loader time={0.4} setLoading={setLoading} />
       ) : (
         <div className="hero bg-base-200 lg:min-h-screen common-container">
           <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">

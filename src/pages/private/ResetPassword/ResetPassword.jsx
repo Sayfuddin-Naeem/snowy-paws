@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../../context/AuthProvider";
-import InputElement from "../../../components/features/CustomForm/InputElement";
 import { useForm } from "../../../context/FormContext";
 import ResetPasswordForm from "./ResetPasswordForm";
+import openEmailInbox from "../../../utils/openEmailInbox";
+import Loader from "../../../components/shared/Loader";
 
 function ResetPassword() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState("send_link");
   const [oobCode, setOobCode] = useState(null);
   const [message, setMessage] = useState("");
@@ -44,9 +46,10 @@ function ResetPassword() {
   const handleSendLink = (e) => {
     e.preventDefault();
     if (validateAllFields()) {
-      passwordResetEmail(formData.email)
+      passwordResetEmail(formData?.email)
         .then(() => {
           setMessage("Reset link sent! Check your email.");
+          openEmailInbox(formData.email);
         })
         .catch((err) => {
           setMessage(err.message);
@@ -58,7 +61,7 @@ function ResetPassword() {
   const handleResetPassword = (e) => {
     e.preventDefault();
     if (validateAllFields()) {
-      confirmUserPasswordReset(oobCode, formData.password)
+      confirmUserPasswordReset(oobCode, formData?.password)
         .then(() => {
           setMessage("Password updated! Redirecting to login...");
           setTimeout(() => navigate("/login"), 1500);
@@ -70,52 +73,63 @@ function ResetPassword() {
   };
 
   return (
-    <div className="hero bg-base-200 md:min-h-screen common-container">
-      <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
-        <h1 className="text-5xl text-base-content text-center font-bold opacity-70 mb-12">
-          {mode === "send_link" ? "Reset Password" : "Set New Password"}
-        </h1>
+    <>
+      {mode === "send_link" ? (
+        <title>Send Password Reset Email - Snowy Paws</title>
+      ) : (
+        <title>Reset Password - Snowy Paws</title>
+      )}
+      {loading ? (
+        <Loader time={0.3} setLoading={setLoading} />
+      ) : (
+        <div className="hero bg-base-200 md:min-h-screen common-container">
+          <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
+            <h1 className="text-5xl text-base-content text-center font-bold opacity-70 mb-12">
+              {mode === "send_link" ? "Reset Password" : "Set New Password"}
+            </h1>
 
-        {message && (
-          <p className="text-center text-sm text-green-600 font-semibold mb-3">
-            {message}
-          </p>
-        )}
+            {message && (
+              <p className="text-center text-sm text-green-600 font-semibold mb-3">
+                {message}
+              </p>
+            )}
 
-        {mode === "send_link" && (
-          <ResetPasswordForm
-            handleFormSubmit={handleSendLink}
-            inputField={{
-              name: "email",
-              label: "Email",
-              type: "email",
-              placeholder: "Enter Email",
-            }}
-            submitBtnText={"Send Reset Link"}
-          />
-        )}
+            {mode === "send_link" && (
+              <ResetPasswordForm
+                handleFormSubmit={handleSendLink}
+                inputField={{
+                  name: "email",
+                  label: "Email",
+                  type: "email",
+                  placeholder: "Enter Email",
+                }}
+                submitBtnText={"Send Reset Link"}
+              />
+            )}
 
-        {mode === "reset_password" && (
-          <ResetPasswordContent
-            handleFormSubmit={handleResetPassword}
-            inputField={{
-              name: "password",
-              label: "Password",
-              type: "password",
-              placeholder: "Enter Password",
-            }}
-            submitBtnText={"Reset Password"}
-          />
-        )}
+            {mode === "reset_password" && (
+              <ResetPasswordForm
+                handleFormSubmit={handleResetPassword}
+                inputField={{
+                  name: "password",
+                  label: "Password",
+                  type: "password",
+                  placeholder: "Enter Password",
+                }}
+                submitBtnText={"Reset Password"}
+              />
+            )}
 
-        <button
-          onClick={() => navigate("/login")}
-          className="text-[1.4rem] mt-6 underline text-secondary-content opacity-40"
-        >
-          Go to Login page
-        </button>
-      </div>
-    </div>
+            <button
+              onClick={() => navigate("/login")}
+              className="text-[1.4rem] mt-6 underline text-secondary-content opacity-40 cursor-pointer"
+            >
+              Go to Login page
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

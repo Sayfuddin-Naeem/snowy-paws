@@ -5,14 +5,13 @@ import { useLocation, useNavigate } from "react-router";
 import Loader from "./Loader";
 
 function SignInWithGoogleBtn() {
-  const { signInWithGoogle, setLoading, loading, setUser } = useAuth();
+  const { signInWithGoogle, setUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state?.from?.pathname || "/";
 
   const handleGoogleSignIn = () => {
-    setLoading(true);
     signInWithGoogle()
       .then((result) => {
         setUser(result.user);
@@ -29,7 +28,6 @@ function SignInWithGoogleBtn() {
         onClick={handleGoogleSignIn}
         className="btn btn-xl border-base-300 h-15 mt-4 font-semibold text-[2rem] opacity-90"
       >
-        {loading && <Loader loaderSize="w-10" setLoading={setLoading} />}
         <FcGoogle size={22} className="mr-2" />
         Sign In With Google
       </button>

@@ -1,4 +1,4 @@
-import React, { use, useEffect } from "react";
+import React, { use, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay, EffectFade } from "swiper/modules";
 
@@ -7,21 +7,16 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
-import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../shared/Loader";
 
 function HeroSlider({ sliderData }) {
+  const [loading, setLoading] = useState(true);
   const sliderInfo = use(sliderData);
-  const { setLoading, loading } = useAuth();
 
-  useEffect(() => {
-    setLoading(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   return (
     <>
       {loading ? (
-        <Loader setLoading={setLoading} />
+        <Loader time={0.4} setLoading={setLoading} />
       ) : (
         <div className="hero-slider-container w-full  relative overflow-hidden bg-base-200 rounded-2xl">
           <Swiper

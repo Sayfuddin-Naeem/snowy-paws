@@ -7,15 +7,16 @@ import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../../../context/AuthProvider";
 
 function Navbar() {
-  const { user, setUser, logOut, setLoading } = useAuth();
+  const { user, setUser, logOut } = useAuth();
   const isLoggedIn = user ? true : false;
   const navigate = useNavigate();
 
   const handleLogOut = () => {
-    setLoading(true);
     setUser(null);
     logOut();
-    navigate("/login");
+    setTimeout(() => {
+      navigate("/login");
+    }, 300);
   };
 
   return (
@@ -61,19 +62,20 @@ function Navbar() {
       <div className="navbar-end gap-2 ">
         {isLoggedIn ? (
           <>
-            {/* Placeholder for user avatar - replace with actual user data */}
             <div className="dropdown dropdown-center dropdown-hover mt-2">
               <div
                 tabIndex={0}
                 role="button"
                 className="btn w-22 h-22 btn-ghost btn-circle avatar"
               >
-                <div className="w-full rounded-full">
-                  <img
-                    alt={`${user.displayName}'s photo`}
-                    src={user.photoURL}
-                    className="object-cover object-center"
-                  />
+                <div className="avatar ring-2 ring-primary ring-offset-base-100 ring-offset-2 rounded-full">
+                  <div className="w-full rounded-full">
+                    <img
+                      alt={`${user.displayName}'s photo`}
+                      src={user.photoURL}
+                      className="object-cover object-center"
+                    />
+                  </div>
                 </div>
               </div>
               <ul
@@ -91,7 +93,7 @@ function Navbar() {
               onClick={handleLogOut}
               className="ml-4 nav-link btn btn-lg  lg:btn-xl border-[0.15rem] border-base-300 shadow-sm shadow-base-200 text-base-content hover:bg-purple-100 hover:text-purple-500"
             >
-                <CiLogout size={18} />
+              <CiLogout size={18} />
               Logout
             </a>
           </>
