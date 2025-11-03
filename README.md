@@ -2,10 +2,21 @@
 
 A cozy winter companion platform designed for pet owners to ensure their furry friends stay **warm, safe, and healthy** during the cold season. Snowy Paws offers winter pet services, clothing options, grooming, expert tips, and more — all in one friendly interface! 🐾❤️
 
-🚀 **Live Website:** https://snowy-paws.web.app  
-🧑‍💻 **Developer:** Sayfuddin Naeem  
-🔗 LinkedIn: https://www.linkedin.com/in/sayfuddin-naeem/  
-📌 GitHub: https://github.com/Sayfuddin-Naeem
+🚀 <p align="center">
+  <!-- Live Link -->
+  <a href="https://snowy-paws.web.app" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_Live_Site-Snowy_Paws-00A8E8?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Live Site"/>
+  </a>
+  <!-- GitHub Link -->
+  <a href="https://github.com/Sayfuddin-Naeem" target="_blank">
+    <img src="https://img.shields.io/badge/💻_GitHub-Sayfuddin_Naeem-1D4ED8?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile"/>
+  </a>
+  <!-- LinkedIn Link -->
+  <a href="https://www.linkedin.com/in/sayfuddin-naeem/" target="_blank">
+    <img src="https://img.shields.io/badge/🔗_LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
+</p>
+
 
 ---
 
