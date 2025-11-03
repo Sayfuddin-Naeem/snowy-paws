@@ -38,32 +38,6 @@ A cozy winter companion platform designed for pet owners to ensure their furry f
 - Avatar shown when logged in + logout option
 
 ---
-
-## 🧩 Form Validation Rules
-
-✅ **Name Field**
-- Required
-- Must be at least **6 characters**
-- Only **A–Z, a–z, and underscore (`_`)** allowed
-
-✅ **URL Field**
-- Required
-- Must be a valid URL (checked using regex + HTML standards)
-
-✅ **Email Field**
-- Required
-- Must be a valid email address
-
-✅ **Password Field**
-- Required
-- Minimum **8 characters**
-- Must contain:
-  - ✅ One uppercase letter (A–Z)
-  - ✅ One lowercase letter (a–z)
-  - ✅ One number (0–9)
-  - ✅ One special character (!@#$%^&*)
-- Toggle eye icon to show/hide password
-
 ---
 
 ## 🐶 Services Section
@@ -102,6 +76,8 @@ Shows user:
   "image": "https://i.postimg.cc/example1.png",
   "category": "Clothing"
 }
+
+```
 
 ---
 
@@ -175,6 +151,8 @@ git clone https://github.com/Sayfuddin-Naeem/snowy-paws.git
 cd snowy-paws
 npm install
 
+```
+
 ## 🔐 Environment Setup
 
 Create a **.env** file in the project root and add your Firebase config:
@@ -187,6 +165,7 @@ VITE_storageBucket=YOUR_STORAGE_BUCKET
 VITE_messagingSenderId=YOUR_SENDER_ID
 VITE_appId=YOUR_APP_ID
 
+```
 
 ## 🏃 Start Development Server
 
@@ -195,6 +174,7 @@ To start the development server, run:
 ```bash
 npm run dev
 
+```
 
 ## 📬 Feedback & Contact
 
