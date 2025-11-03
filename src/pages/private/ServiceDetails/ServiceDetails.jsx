@@ -19,8 +19,8 @@ const ServiceDetails = () => {
   const { formData, validateAllFields, resetForm } = useForm();
   const petServiceData = usePetsData();
 
-  console.log("petServiceData", petServiceData);
-  console.log("service:", service);
+  // console.log("petServiceData", petServiceData);
+  // console.log("service:", service);
 
   const inputFieldsData = [
     {

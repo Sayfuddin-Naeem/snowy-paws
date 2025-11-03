@@ -10,7 +10,7 @@ export const toastLoading = (msg) => toast.loading(msg);
 export const toastPromise = async (promise, messages) => {
   return toast.promise(promise, {
     loading: messages.loading || "Processing...",
-    success: messages.success || "Success ✅",
-    error: messages.error || "Something went wrong ❌",
+    success: messages.success || "Success",
+    error: messages.error || "Something went wrong",
   });
 };

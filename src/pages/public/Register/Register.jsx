@@ -7,9 +7,17 @@ import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../../components/shared/Loader";
 import { toastWarning, toastPromise } from "../../../utils/toastServices";
 
+// ✅ Animate.css
+import "animate.css";
+
+// ✅ React-Spring
+import { useSpring, animated } from "@react-spring/web";
+
 function Register() {
   const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorShake, setErrorShake] = useState(false);
+
   const inputFieldsData = [
     {
       name: "name",
@@ -27,7 +35,7 @@ function Register() {
       name: "photoUrl",
       label: "Photo URL",
       type: "text",
-      placeholder: "Enter Photo URL",
+      placeholder: "Profile Picture URL",
     },
     {
       name: "password",
@@ -41,11 +49,21 @@ function Register() {
   const { formData, validateAllFields, resetForm } = useForm();
   const { createUser, updateUserProfile, setUser } = useAuth();
 
+  // ✅ Spring animation
+  const formAnimation = useSpring({
+    opacity: 1,
+    transform: "translateY(0px)",
+    from: { opacity: 0, transform: "translateY(60px)" },
+    delay: 120,
+  });
+
   const handleRegister = async (event) => {
     event.preventDefault();
 
     if (!validateAllFields()) {
+      setErrorShake(true);
       toastWarning("Please fill all fields correctly.");
+      setTimeout(() => setErrorShake(false), 900);
       return;
     }
 
@@ -58,7 +76,7 @@ function Register() {
     toastPromise(registerPromise, {
       loading: "Creating account...",
       success: "Account created successfully! 🎉",
-      error: "Failed to register! ❌",
+      error: "Failed to register!",
     })
       .then(async (userData) => {
         await updateUserProfile(name, photoUrl);
@@ -67,9 +85,13 @@ function Register() {
         resetForm({});
         event.target.reset();
 
-        setTimeout(() => navigate("/"), 800);
+        setTimeout(() => navigate("/"), 900);
       })
-      .catch((err) => console.error("Register failed:", err))
+      .catch(() => {
+        //Shake animation on registration error
+        setErrorShake(true);
+        setTimeout(() => setErrorShake(false), 900);
+      })
       .finally(() => setIsSubmitting(false));
   };
 
@@ -81,32 +103,42 @@ function Register() {
   return (
     <>
       <title>Register - Snowy Paws</title>
+
       {loading ? (
         <Loader time={0.4} setLoading={setLoading} />
       ) : (
         <div className="hero bg-base-200 lg:min-h-screen common-container">
-          <div className="card px-4 py-8 bg-base-100 w-full max-w-xl shrink-0 shadow-lg">
-            <h1 className="text-5xl text-base-content text-center font-bold opacity-70">
+          <animated.div
+            style={formAnimation}
+            className={`card px-4 py-8 bg-base-100 w-full max-w-xl shadow-lg ${
+              errorShake ? "animate__animated animate__shakeX" : ""
+            }`}
+          >
+            <h1 className="text-5xl text-base-content text-center font-bold opacity-70 mb-6 animate__animated animate__fadeInDown">
               Register
             </h1>
-            <form onSubmit={(e) => handleRegister(e)}>
+
+            <form onSubmit={handleRegister}>
               <FormContent
                 inputFieldsData={inputFieldsData}
                 submitBtnName={isSubmitting ? "Registering..." : "Register"}
                 disabled={isSubmitting}
               />
-              <div className="text-center text-[1.8rem]">
-                You have an account?{" "}
+              <div className="text-center text-[1.8rem] mt-3 animate__animated animate__fadeInUp">
+                Already have an account?{" "}
                 <Link
                   to={"/login"}
-                  className="text-[1.8rem] underline text-secondary-content opacity-40"
+                  className="text-[1.8rem] underline text-secondary-content opacity-50"
                 >
                   Login
                 </Link>
               </div>
             </form>
-            <SignInWithGoogleBtn />
-          </div>
+
+            <div className="mt-5 animate__animated animate__fadeInUp">
+              <SignInWithGoogleBtn />
+            </div>
+          </animated.div>
         </div>
       )}
     </>

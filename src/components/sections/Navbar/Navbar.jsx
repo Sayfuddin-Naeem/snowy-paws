@@ -5,6 +5,7 @@ import NavMenu from "./NavMenu";
 import PageLogo from "../../shared/PageLogo";
 import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../../../context/AuthProvider";
+import { toastError, toastSuccess } from "../../../utils/toastServices";
 
 function Navbar() {
   const { user, setUser, logOut } = useAuth();
@@ -12,11 +13,17 @@ function Navbar() {
   const navigate = useNavigate();
 
   const handleLogOut = () => {
-    setTimeout(() => {
-      setUser(null);
-      logOut();
-      navigate("/login");
-    }, 300);
+    try {
+      setTimeout(() => {
+        setUser(null);
+        logOut();
+        toastSuccess("Logged out successfully");
+        navigate("/login");
+      }, 400);
+    } catch {
+      // console.error(err);
+      toastError("Logout failed");
+    }
   };
 
   return (
