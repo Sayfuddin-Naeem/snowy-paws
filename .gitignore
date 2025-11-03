@@ -1,5 +1,7 @@
 # Environment variables
 .env
+# Firebase local cache
+.firebase/
 
 # Logs
 logs
