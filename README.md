@@ -1,16 +1,107 @@
-# React + Vite
+# ❄️ Snowy Paws – Winter Pet Care Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A cozy winter companion platform designed for pet owners to ensure their furry friends stay **warm, safe, and healthy** during the cold season. Snowy Paws offers winter pet services, clothing options, grooming, expert tips, and more — all in one friendly interface! 🐾❤️
 
-Currently, two official plugins are available:
+🚀 **Live Website:** https://snowy-paws.web.app  
+🧑‍💻 **Developer:** Sayfuddin Naeem  
+🔗 LinkedIn: https://www.linkedin.com/in/sayfuddin-naeem/  
+📌 GitHub: https://github.com/Sayfuddin-Naeem
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✅ Core Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🏠 Home Page
+- Winter-themed **Hero Swiper Slider**
+- Popular winter pet services (from local JSON)
+- Winter care tips section
+- Meet our expert vets section
+- Extra informative section related to winter pet care
 
-## Expanding the ESLint configuration
+### 🔐 Authentication & User System
+- Firebase Authentication (Email/Password + Google Login)
+- Protected Routes (Service details requires login)
+- Smart redirect after login to requested route
+- **Custom Forgot Password functionality** (No default Firebase UI)
+- Toast notifications for success & errors
+- Avatar shown when logged in + logout option
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🧩 Form Validation Rules
+
+✅ **Name Field**
+- Required
+- Must be at least **6 characters**
+- Only **A–Z, a–z, and underscore (`_`)** allowed
+
+✅ **URL Field**
+- Required
+- Must be a valid URL (checked using regex + HTML standards)
+
+✅ **Email Field**
+- Required
+- Must be a valid email address
+
+✅ **Password Field**
+- Required
+- Minimum **8 characters**
+- Must contain:
+  - ✅ One uppercase letter (A–Z)
+  - ✅ One lowercase letter (a–z)
+  - ✅ One number (0–9)
+  - ✅ One special character (!@#$%^&*)
+- Toggle eye icon to show/hide password
+
+---
+
+## 🐶 Services Section
+- At least 6 winter pet care services
+- Each card includes image, rating, price, category & details button
+
+### 🔒 Service Details (Protected Route)
+- Displays all data fields from JSON
+- Includes **Book Service** form (✅ success toast on submit)
+
+---
+
+## 👤 My Profile Page
+Shows user:
+- Name
+- Email
+- Profile picture
+
+✅ Profile Update Feature — using Firebase `updateProfile()`  
+(Update name & photo)
+
+---
+
+## 🧑‍💻 Tech Stack
+
+| Category | Technologies |
+|---------|--------------|
+| Frontend | React, React Router |
+| Styling | Tailwind CSS, DaisyUI (Pastel theme) |
+| Animation | AOS, Animate.css, React Spring |
+| Auth + Deployment | Firebase |
+| Notifications | React Hot Toast |
+| Icons | React Icons |
+| Responsive UI | Fully Mobile + Tablet + Desktop |
+
+---
+
+## 🗂 JSON Data Preview
+
+```json
+{
+  "serviceId": 1,
+  "serviceName": "Winter Coat Fitting for Dogs",
+  "providerName": "PawCare Studio",
+  "providerEmail": "info@pawcare.com",
+  "price": 25,
+  "rating": 4.9,
+  "slotsAvailable": 4,
+  "description": "Custom coat fitting and warm outfit options to keep your dog comfortable in the cold.",
+  "image": "https://i.postimg.cc/example1.png",
+  "category": "Clothing"
+}
