@@ -5,13 +5,14 @@ import { useForm } from "../../../context/FormContext";
 import ResetPasswordForm from "./ResetPasswordForm";
 import openEmailInbox from "../../../utils/openEmailInbox";
 import Loader from "../../../components/shared/Loader";
+import { toastError, toastSuccess } from "../../../utils/toastServices";
 
 function ResetPassword() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState("send_link");
   const [oobCode, setOobCode] = useState(null);
-  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { formData, validateAllFields, resetForm } = useForm();
 
@@ -30,7 +31,7 @@ function ResetPassword() {
 
       checkResetLinkActionCode(actionCode)
         .then(() => setMode("reset_password"))
-        .catch(() => setMessage("Invalid or expired reset link."));
+        .catch(() => toastError("Invalid or expired reset link."));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -43,34 +44,47 @@ function ResetPassword() {
   }, [mode]);
 
   //Send reset link
-  const handleSendLink = (e) => {
+  const handleSendLink = async (e) => {
+  e.preventDefault();
+  if (!validateAllFields()) {
+    toastError("Please enter a valid email.");
+    return;
+  }
+
+  setIsSubmitting(true);
+    try {
+      await passwordResetEmail(formData?.email);
+      toastSuccess("Reset link sent! Check your email. 📧");
+      openEmailInbox(formData.email);
+      resetForm({ email: "" });
+    } catch (err) {
+      toastError(err.message || "Failed to send reset link.");
+    } finally {
+      setIsSubmitting(false);
+    }
+};
+
+  //Confirm new password
+    const handleResetPassword = async (e) => {
     e.preventDefault();
-    if (validateAllFields()) {
-      passwordResetEmail(formData?.email)
-        .then(() => {
-          setMessage("Reset link sent! Check your email.");
-          openEmailInbox(formData.email);
-        })
-        .catch((err) => {
-          setMessage(err.message);
-        });
+    if (!validateAllFields()) {
+      toastError("Please enter a valid password.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await confirmUserPasswordReset(oobCode, formData?.password);
+      toastSuccess("Password updated! Redirecting to login...");
+      resetForm({ password: "" });
+      setTimeout(() => navigate("/login"), 1500);
+    } catch (err) {
+      toastError(err.message || "Failed to reset password.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  //Confirm new password
-  const handleResetPassword = (e) => {
-    e.preventDefault();
-    if (validateAllFields()) {
-      confirmUserPasswordReset(oobCode, formData?.password)
-        .then(() => {
-          setMessage("Password updated! Redirecting to login...");
-          setTimeout(() => navigate("/login"), 1500);
-        })
-        .catch((err) => {
-          setMessage(err.message);
-        });
-    }
-  };
 
   return (
     <>
@@ -88,12 +102,6 @@ function ResetPassword() {
               {mode === "send_link" ? "Reset Password" : "Set New Password"}
             </h1>
 
-            {message && (
-              <p className="text-center text-sm text-green-600 font-semibold mb-3">
-                {message}
-              </p>
-            )}
-
             {mode === "send_link" && (
               <ResetPasswordForm
                 handleFormSubmit={handleSendLink}
@@ -103,7 +111,8 @@ function ResetPassword() {
                   type: "email",
                   placeholder: "Enter Email",
                 }}
-                submitBtnText={"Send Reset Link"}
+                submitBtnText={isSubmitting ? "Sending..." : "Send Reset Link"}
+                disabled={isSubmitting}
               />
             )}
 
@@ -116,7 +125,8 @@ function ResetPassword() {
                   type: "password",
                   placeholder: "Enter Password",
                 }}
-                submitBtnText={"Reset Password"}
+                submitBtnText={isSubmitting ? "Resetting..." : "Reset Password"}
+                disabled={isSubmitting}
               />
             )}
 

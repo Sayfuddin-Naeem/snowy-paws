@@ -7,16 +7,16 @@ import avatar from "../../../assets/images/avatar.png";
 import InputElement from "../../../components/features/CustomForm/InputElement";
 import { useForm } from "../../../context/FormContext";
 import Loader from "../../../components/shared/Loader";
+import { toastSuccess, toastError } from "../../../utils/toastServices";
 
 function MyProfile() {
   // State to manage the visibility of the update form
   const [isEditing, setIsEditing] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
 
   const { user, updateUserProfile } = useAuth();
-  const { formData, resetForm, validateAllFields, isValid } = useForm();
+  const { formData, resetForm, validateAllFields } = useForm();
   const { displayName, email, photoURL } = user;
 
   const inputFieldsData = [
@@ -34,26 +34,31 @@ function MyProfile() {
     },
   ];
 
-  const handleUpdateProfile = (e) => {
+  const handleUpdateProfile = async (e) => {
     e.preventDefault();
 
-    if (validateAllFields()) {
-      const { name, photoUrl } = formData;
-      updateUserProfile(name, photoUrl)
-        .then(() => {
-          console.log("Updated user");
-        })
-        .catch((err) => {
-          setError(err);
-          console.log("error:", err);
-        });
+    if (!validateAllFields()) {
+      toastError("Please fill all fields correctly.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    const { name, photoUrl } = formData;
+
+    try {
+      await updateUserProfile(name, photoUrl);
+      toastSuccess("Profile updated successfully! 🎉");
+      setTimeout(() => setIsEditing(false), 150);
+    } catch (err) {
+      toastError(err.message || "Failed to update profile!");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleCancel = () => {
     setIsEditing(false);
-    setError(null);
-    setSuccess(null);
     resetForm({ name: displayName, photoUrl: photoURL });
   };
 
@@ -124,16 +129,6 @@ function MyProfile() {
                 {inputFieldsData.map((inputField, indx) => (
                   <InputElement key={indx + 1} inputField={inputField} />
                 ))}
-                {error && (
-                  <div className="text-error text-xl mt-4 text-center">
-                    {error}
-                  </div>
-                )}
-                {success && (
-                  <div className="text-success text-xl mt-4 text-center">
-                    {success}
-                  </div>
-                )}
 
                 <div className="flex justify-end gap-4 mt-8">
                   <button
@@ -146,13 +141,13 @@ function MyProfile() {
                   <button
                     type="submit"
                     className={`btn btn-xl text-[1.6rem] h-16 ${
-                      isValid
-                        ? "btn-primary"
-                        : "btn-disabled opacity-80  cursor-not-allowed bg-gray-300"
+                      isSubmitting
+                        ? "btn-disabled opacity-80  cursor-not-allowed bg-gray-300"
+                        : "btn-primary"
                     }`}
-                    disabled={!isValid}
+                    disabled={isSubmitting}
                   >
-                    {loading ? "Updating..." : "Save Changes"}
+                    {isSubmitting ? "Updating..." : "Save Changes"}
                   </button>
                 </div>
               </form>

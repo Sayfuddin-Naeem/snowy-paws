@@ -8,14 +8,15 @@ import Loader from "../../../components/shared/Loader";
 import { usePetsData } from "../../../layouts/MainLayout";
 import { useParams } from "react-router";
 import ServiceNotFound from "../../Error/ServiceNotFound";
+import {  toastSuccess, toastWarning } from "../../../utils/toastServices";
 
 const ServiceDetails = () => {
-  const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [service, setService] = useState(null);
 
   const { serviceId } = useParams();
-  const { formData, validateAllFields, isValid, resetForm } = useForm();
+  const { formData, validateAllFields, resetForm } = useForm();
   const petServiceData = usePetsData();
 
   console.log("petServiceData", petServiceData);
@@ -36,17 +37,28 @@ const ServiceDetails = () => {
     },
   ];
 
-  // Handler function for the booking form
   const handleBooking = (e) => {
-    e.preventDefault();
-    if (validateAllFields()) {
-      setTimeout(() => {
-        setBookingSuccess(true);
-        resetForm({ name: "", email: "" });
-        e.target.reset();
-      }, 500);
-    }
-  };
+  e.preventDefault();
+
+  if (!validateAllFields()) {
+    toastWarning("Please fill all fields correctly.");
+    return;
+  }
+
+  setIsSubmitting(true);
+
+  // Simulate booking API call
+  setTimeout(() => {
+    setIsSubmitting(false);
+    resetForm({ name: "", email: "" });
+    e.target.reset();
+
+    toastSuccess(
+      `Booking for "${service.serviceName}" successful! Confirmation sent to ${formData.email}. 🎉`
+    );
+  }, 800); // small delay for UX
+};
+
 
   useEffect(() => {
     resetForm({ name: "", email: "" });
@@ -143,45 +155,18 @@ const ServiceDetails = () => {
                 {inputFieldsData.map((inputField) => (
                   <InputElement
                     inputField={inputField}
-                    isDisable={isValid}
+                    isDisable={isSubmitting}
                   />
                 ))}
                 {/* Book Now Button */}
                 <button
                   type="submit"
                   className="btn btn-primary text-[2rem] w-full mt-6 rounded-full h-15"
+                  disabled={isSubmitting}
                 >
-                  Book Now
+                  {isSubmitting ? "Booking..." : "Book Now"}
                 </button>
               </form>
-
-              {/* Booking Success Message */}
-              {bookingSuccess && (
-                <div
-                  role="alert"
-                  className="alert alert-success mt-6 rounded-lg shadow-md"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="stroke-current shrink-0 h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span className="text-sm">
-                    Booking for "<b>{formData.serviceName}</b>" successful for{" "}
-                    <b>{formData.name}</b>!
-                    <br />
-                    Confirmation sent to {formData.email}.
-                  </span>
-                </div>
-              )}
             </div>
           </div>
         </div>
