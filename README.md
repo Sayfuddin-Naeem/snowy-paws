@@ -87,20 +87,6 @@ Shows user:
 
 ---
 
-## 🧑‍💻 Tech Stack
-
-| Category | Technologies |
-|---------|--------------|
-| Frontend | React, React Router |
-| Styling | Tailwind CSS, DaisyUI (Pastel theme) |
-| Animation | AOS, Animate.css, React Spring |
-| Auth + Deployment | Firebase |
-| Notifications | React Hot Toast |
-| Icons | React Icons |
-| Responsive UI | Fully Mobile + Tablet + Desktop |
-
----
-
 ## 🗂 JSON Data Preview
 
 ```json
@@ -116,3 +102,106 @@ Shows user:
   "image": "https://i.postimg.cc/example1.png",
   "category": "Clothing"
 }
+
+---
+
+## 🧑‍💻 Tech Stack
+
+| Category | Tools |
+|---------|------|
+| Framework | React |
+| Routing | React Router |
+| Styling | Tailwind CSS + DaisyUI (Pastel Theme) |
+| Animations | AOS, Animate.css, React Spring |
+| Slider | Swiper.js |
+| Auth + Hosting | Firebase |
+| Notifications | React Hot Toast |
+| Icons | React Icons |
+| Architecture | Context API |
+
+---
+
+## ✅ Form Validation Rules
+
+| Field | Rules ✅ |
+|------|---------|
+| Name | Required, minimum 6 characters, only A–Z / a–z / `_` allowed |
+| Photo URL | Required, must be a valid HTTPS URL |
+| Email | Required, valid email format |
+| Password | Minimum 8 characters, at least 1 uppercase, 1 lowercase, 1 number, 1 special character |
+| Others | Password eye toggle 👁 feature for better UX |
+
+⚠️ Users cannot register unless all rules are satisfied
+
+---
+
+## 🔥 Challenge Features (Advanced Implementation)
+
+### ✅ Firebase Authentication — Fully Customized
+- Custom UI for Login / Signup / Reset Password
+- Protected Route security using Private Route Wrapper
+- Google OAuth login popup
+- Smart redirect to previous route after successful login
+
+### ✅ Context API — Flexible & Scalable Architecture
+- ✨ `AuthContext` → Handles Firebase auth & user state globally
+- ✨ `FormContext` → Centralized validation & form control
+- ✨ `ToastContext` → Reusable toast notifications across UI
+> Makes the project clean, scalable, and easier to maintain 💪
+
+### ✅ Advanced Profile System
+- Update **Display Name** & **Profile Photo**
+- Instant UI refresh with success toast
+- No page reload required
+
+### ✅ Smooth UI/UX Enhancements
+- Scroll-based animations → **AOS**
+- Card animation transitions → **React Spring**
+- Fun interactive micro animations → **Animate.css**
+- Beautiful & modern **Swiper Slider** for homepage
+
+✔ SPA behavior (no reload crashes)  
+✔ Fully responsive from mobile → laptop → large-screen  
+✔ Accessible & user-friendly design choices
+
+---
+
+## 🛠 Installation Guide
+
+Clone repo:
+
+```bash
+git clone https://github.com/Sayfuddin-Naeem/snowy-paws.git
+cd snowy-paws
+npm install
+
+## 🔐 Environment Setup
+
+Create a **.env** file in the project root and add your Firebase config:
+
+```env
+VITE_apiKey=YOUR_KEY
+VITE_authDomain=YOUR_DOMAIN
+VITE_projectId=YOUR_PROJECT_ID
+VITE_storageBucket=YOUR_STORAGE_BUCKET
+VITE_messagingSenderId=YOUR_SENDER_ID
+VITE_appId=YOUR_APP_ID
+
+
+## 🏃 Start Development Server
+
+To start the development server, run:
+
+```bash
+npm run dev
+
+
+## 📬 Feedback & Contact
+
+If you’d like to collaborate or share feedback, feel free to contact me!  
+Let’s keep every pet warm and happy this winter ❄🐶❤️
+
+---
+
+### 👨‍💻 Made with ❤️ by **Sayfuddin Naeem**
+
