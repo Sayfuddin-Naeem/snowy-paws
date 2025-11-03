@@ -1,13 +1,12 @@
 import React from "react";
 import InputElement from "./InputElement";
-import { useForm } from "../../../context/FormContext";
 
 function FormContent({
   inputFieldsData,
   submitBtnName,
+  disabled,
   extraThings = <p></p>,
 }) {
-  const { isValid } = useForm();
 
   return (
     <div className="card-body">
@@ -20,11 +19,11 @@ function FormContent({
 
         <button
           type="submit"
-          disabled={!isValid}
+          disabled={disabled}
           className={`btn btn-xl h-18 mt-4 font-semibold text-[2rem] shadow-lg shadow-neutral-300 hover:shadow-xl transition-all duration-300 ${
-            isValid
-              ? "btn-neutral"
-              : "btn-disabled opacity-80  cursor-not-allowed bg-gray-300"
+            disabled
+              ? "btn-disabled opacity-80  cursor-not-allowed bg-gray-300  animate-pulse"
+              : "btn-neutral"
           }`}
         >
           {submitBtnName}

@@ -63,3 +63,28 @@
 .swiper {
   height: 35rem;
 }
+
+
+/***** Toast Style Section *****/
+
+/* Soft fade and slide */
+.swipeable-toast-enter {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+}
+.swipeable-toast-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1.05) rotate(0.5deg);
+  transition: all 0.25s ease;
+}
+.swipeable-toast-exit {
+  opacity: 1;
+}
+.swipeable-toast-exit-active {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transition: all 0.2s ease;
+}
+
+
+/***** End Toast Style Section *****/

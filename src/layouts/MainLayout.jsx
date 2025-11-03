@@ -12,7 +12,7 @@ function MainLayout() {
   return (
     <>
       {loading ? (
-        <Loader time={0.7} setLoading={setLoading} />
+        <Loader time={0.5} setLoading={setLoading} />
       ) : (
         <MainContext value={petsData}>
           <Navbar></Navbar>

@@ -10,7 +10,7 @@ function PetServices() {
   return (
     <section className="py-16">
       <div className="mx-auto px-[1.6rem]">
-        <h2 className="text-[4.8rem] font-extrabold font-quick-stand text-center text-purple-300 mb-12">
+        <h2 className="text-[2.8rem] md:text-[3.8rem] lg:text-[4.8rem] font-extrabold font-quick-stand text-center text-purple-300 mb-12">
           Popular Winter Care Services
         </h2>
         {loading ? (

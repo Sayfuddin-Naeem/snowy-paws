@@ -12,9 +12,9 @@ function Navbar() {
   const navigate = useNavigate();
 
   const handleLogOut = () => {
-    setUser(null);
-    logOut();
     setTimeout(() => {
+      setUser(null);
+      logOut();
       navigate("/login");
     }, 300);
   };

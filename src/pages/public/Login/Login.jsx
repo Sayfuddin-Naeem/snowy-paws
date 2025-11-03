@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import SignInWithGoogleBtn from "../../../components/shared/SignInWithGoogleBtn";
+
 import FormContent from "../../../components/features/CustomForm/FormContent";
 import { useForm } from "../../../context/FormContext";
 import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../../components/shared/Loader";
+import { toastWarning, toastPromise } from "../../../utils/toastServices";
 
 function Login() {
   const [loading, setLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const inputFieldsData = [
     {
       name: "email",
@@ -24,28 +27,41 @@ function Login() {
   ];
 
   const { formData, validateAllFields, resetForm } = useForm();
-  const { signIn, setUser, user } = useAuth();
+  const { signIn, setUser } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
-  const handleLogin = (event) => {
+  const handleLogin = async (event) => {
     event.preventDefault();
-    if (validateAllFields()) {
-      const { email, password } = formData;
-      signIn(email, password)
-        .then((userData) => {
-          setUser(userData.user);
-          console.log("User Logged in", user);
-          resetForm({});
-          event.target.reset();
-          navigate(from);
-        })
-        .catch((err) => {
-          console.log("Logged In error:", err);
-        });
+
+    if (!validateAllFields()) {
+      toastWarning("Please fill all fields correctly.");
+      return;
     }
+
+    setIsSubmitting(true);
+    const { email, password } = formData;
+
+    const loginPromise = signIn(email, password);
+
+    toastPromise(loginPromise, {
+      loading: "Logging in...",
+      success: "Successfully logged in! 🎉",
+      error: "Invalid credentials!",
+    })
+      .then((userData) => {
+        setUser(userData.user);
+
+        // Reset form
+        resetForm({});
+        event.target.reset();
+
+        setTimeout(() => navigate(from), 800);
+      })
+      .catch((err) => console.error("Login failed:", err))
+      .finally(() => setIsSubmitting(false));
   };
 
   useEffect(() => {
@@ -66,7 +82,8 @@ function Login() {
             <form onSubmit={(e) => handleLogin(e)}>
               <FormContent
                 inputFieldsData={inputFieldsData}
-                submitBtnName={"Login"}
+                submitBtnName={isSubmitting ? "Logging in..." : "Login"}
+                disabled={isSubmitting}
                 extraThings={
                   <Link
                     to={"/reset-password"}

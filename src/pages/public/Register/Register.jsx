@@ -5,9 +5,11 @@ import { useForm } from "../../../context/FormContext";
 import SignInWithGoogleBtn from "../../../components/shared/SignInWithGoogleBtn";
 import { useAuth } from "../../../context/AuthProvider";
 import Loader from "../../../components/shared/Loader";
+import { toastWarning, toastPromise } from "../../../utils/toastServices";
 
 function Register() {
   const [loading, setLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const inputFieldsData = [
     {
       name: "name",
@@ -37,27 +39,38 @@ function Register() {
 
   const navigate = useNavigate();
   const { formData, validateAllFields, resetForm } = useForm();
-  const { createUser, updateUserProfile, user, setUser } =
-    useAuth();
+  const { createUser, updateUserProfile, setUser } = useAuth();
 
-  const handleRegister = (event) => {
+  const handleRegister = async (event) => {
     event.preventDefault();
-    if (validateAllFields()) {
-      const { name, email, photoUrl, password } = formData;
-      createUser(email, password)
-        .then((userData) => {
-          // console.log(userData);
-          updateUserProfile(name, photoUrl).then(() => {
-            setUser(userData.user)
-            console.log(user);
-          });
-          navigate("/");
-        })
-        .catch((err) => {
-          console.log("Create user error:", err);
-        });
-      console.log("validation completed", formData);
+
+    if (!validateAllFields()) {
+      toastWarning("Please fill all fields correctly.");
+      return;
     }
+
+    setIsSubmitting(true);
+
+    const { name, email, photoUrl, password } = formData;
+
+    const registerPromise = createUser(email, password);
+
+    toastPromise(registerPromise, {
+      loading: "Creating account...",
+      success: "Account created successfully! 🎉",
+      error: "Failed to register! ❌",
+    })
+      .then(async (userData) => {
+        await updateUserProfile(name, photoUrl);
+        setUser(userData.user);
+
+        resetForm({});
+        event.target.reset();
+
+        setTimeout(() => navigate("/"), 800);
+      })
+      .catch((err) => console.error("Register failed:", err))
+      .finally(() => setIsSubmitting(false));
   };
 
   useEffect(() => {
@@ -79,7 +92,8 @@ function Register() {
             <form onSubmit={(e) => handleRegister(e)}>
               <FormContent
                 inputFieldsData={inputFieldsData}
-                submitBtnName={"Register"}
+                submitBtnName={isSubmitting ? "Registering..." : "Register"}
+                disabled={isSubmitting}
               />
               <div className="text-center text-[1.8rem]">
                 You have an account?{" "}
